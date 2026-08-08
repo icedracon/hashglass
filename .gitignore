@@ -1,0 +1,4 @@
+/target
+# auto-split output directories from `hashglass <file>` / stdin runs
+*.hashglass/
+mitm_mcp_traffic.db

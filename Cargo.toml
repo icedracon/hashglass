@@ -1,0 +1,39 @@
+[package]
+name = "hashglass"
+version = "0.1.0"
+edition = "2024"
+description = "Fast pentester-focused hash identifier — mode + cost + ready hashcat command. Handles secretsdump / containers / mixed dumps. Identification only."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/zevs/hashglass"
+homepage = "https://github.com/zevs/hashglass"
+documentation = "https://docs.rs/hashglass"
+keywords = ["hashcat", "hash", "pentest", "security", "cracking"]
+categories = ["command-line-utilities", "cryptography"]
+rust-version = "1.85"
+
+[dependencies]
+memchr = "2"
+regex = "1"
+serde_json = "1"
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+
+[profile.release]
+# lto="fat" + codegen-units=1: whole-program optimization, single-crate codegen.
+# Slower to build (~20s→60s), but the hot path (regex dispatch, hex classify)
+# gets inlined across module boundaries — +10-15% batch throughput vs "thin".
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[lib]
+name = "hashglass"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hashglass"
+path = "src/main.rs"

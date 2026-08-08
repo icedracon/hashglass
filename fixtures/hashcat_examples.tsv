@@ -1,0 +1,39 @@
+# hashcat example hashes — mode<TAB>example — the drift guard for hashglass.
+#
+# Every row is asserted by tests/drift.rs: identify(example) must list that
+# mode. These are canonical hashcat example-hash strings (for the hex-by-length
+# modes, any real hash of that length is equally valid — there is no structure
+# to drift). Refresh/expand from hashcat's docs with:
+#   cargo run --bin sync -- hashcat-example-hashes.md > fixtures/hashcat_examples.tsv
+#
+# Only modes hashglass claims to cover belong here; the sync tool's full output
+# is how you spot NEW hashcat modes worth adding to the ruleset.
+
+# — structured (verbatim canonical) —
+500	$1$28772684$iEwNOgGugqO9.bIz5sk8k/
+1600	$apr1$71850310$gh9m4xcAn3MGxogwX/ztb.
+7400	$5$rounds=5000$GX7BopJZJxPc/KEK$le16UF8I2Anb.rOrn22AUPWvzUETDGefUmAV8AZkGcD
+1800	$6$52450745$k5ka2p8bFuSmoVT1tzOyyuaREkkKBcCNqoDKzYiJL9RaE8yMnPgh2XzzF0NDrUhgrcLwg78xs1w5pJiypEdFX/
+3200	$2a$05$LhayLxezLhK1LhWvKxCyLOj0j1u.Kj0jZ0pEmm134uzrQlFvQJLF6
+400	$P$984478476IagS59wHZvyQMArzfx58u.
+16500	eyJhbGciOiJIUzI1NiJ9.eyJpbmZvIjoibXkgc2VjcmV0In0.chURrO4W3up84rQFIQmOCFCUXKtoOJvY6qJ0LzjaQao
+5500	u4-netntlm::kNS:338d08f8e26de93300000000000000000000000000000000:9526fb8c23a90751cdd619b6cea564742e1e4bf33006ba41:cb8086049ec4736c
+5600	admin::N46iSNekpT:08ca45b7d7ea58ee:88dcbe4446168966a153a0064958dac6:5c7830315c7830310000000000000b45c67103d07d7b95acd12ffa11230e0000000052920b85f78d013c31cdb3b92f5d765c783030
+
+# — AD cached creds + WPA + salted hash:salt (M6-critical) —
+2100	$DCC2$10240#tom#e4e938d12fe5974dc42a90120bd9c90f
+22000	WPA*01*4d4fe7aac3a2cecab195321ceb99a7d0*fc690c158264*f4747f87f9f4*686173686361742d6573736964***
+10	01dfae6e5d4d90d9892622325959afbe:7050461
+110	2fc5a684737ce1bf7b3b239df432416e0dd07357:2014
+1410	c73d08de890479518ed60cf670d17faa26a4a71f995c1dcc978165399401a6c4:1234
+
+# — bare hex (identified by length; canonical hashcat examples) —
+0	8743b52063cd84097a65d1633f5c74f5
+900	afe04867ec7a3845145579a95f72eca7
+1000	b4b9b02e6f09a9bd760f388b67351e2b
+3000	299bd128c1101fd6
+100	b89eaac7e61417341b710b727768294d0e6a277b
+1300	d14a028c2a3a2bc9476102bb288234c415a2b01f828ea62ac5b3e42f
+1400	127e6fbfe24a750e72930c220a8e138275656b8e5d8f48a98c3c92df2caba935
+10800	38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b
+1700	82a9dda829eb7f8ffe9fbe49e45d47d2dad9664fbb7adf72492e3c81ebd3e29134d9bc12212bf83c6840f10e8246b9db54a4859b7ccd0123d86e5872c1e5082f
